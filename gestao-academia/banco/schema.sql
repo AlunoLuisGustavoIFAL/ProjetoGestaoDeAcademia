@@ -1,0 +1,86 @@
+-- Script DDL - Gestao de Academia (SQLite)
+
+CREATE TABLE IF NOT EXISTS Usuarios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  senha VARCHAR(255) NOT NULL,
+  perfil VARCHAR(30) NOT NULL DEFAULT 'instrutor'
+);
+
+CREATE TABLE IF NOT EXISTS Planos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(80) NOT NULL UNIQUE,
+  duracaoMeses INTEGER NOT NULL CHECK (duracaoMeses > 0),
+  valor REAL NOT NULL CHECK (valor > 0),
+  ativo INTEGER NOT NULL DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS Alunos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(120) NOT NULL,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  telefone VARCHAR(20) NOT NULL,
+  cpf VARCHAR(20) NOT NULL UNIQUE,
+  sexo CHAR(1) NOT NULL CHECK (sexo IN ('M', 'F')),
+  objetivo VARCHAR(60) NOT NULL,
+  planoId INTEGER NOT NULL,
+  ativo INTEGER NOT NULL DEFAULT 1,
+  FOREIGN KEY (planoId) REFERENCES Planos(id)
+);
+
+CREATE TABLE IF NOT EXISTS Mensalidades (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  alunoId INTEGER NOT NULL,
+  valor REAL NOT NULL CHECK (valor > 0),
+  dataVencimento DATE NOT NULL,
+  dataPagamento DATE,
+  status VARCHAR(20) NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'paga', 'atrasada')),
+  FOREIGN KEY (alunoId) REFERENCES Alunos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS Exercicios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nome VARCHAR(100) NOT NULL UNIQUE,
+  grupoMuscular VARCHAR(50) NOT NULL,
+  equipamento VARCHAR(80) NOT NULL,
+  dificuldade VARCHAR(30) NOT NULL,
+  descricao TEXT NOT NULL,
+  requerAcompanhamento INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS FichaTreinos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  alunoId INTEGER NOT NULL,
+  letra CHAR(1) NOT NULL,
+  objetivo VARCHAR(100) NOT NULL,
+  dataInicio DATE NOT NULL,
+  dataValidade DATE NOT NULL,
+  observacoes TEXT,
+  ativa INTEGER NOT NULL DEFAULT 1,
+  FOREIGN KEY (alunoId) REFERENCES Alunos(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS ItemFichas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  fichaId INTEGER NOT NULL,
+  exercicioId INTEGER NOT NULL,
+  series INTEGER NOT NULL CHECK (series > 0),
+  repeticoes INTEGER NOT NULL CHECK (repeticoes > 0),
+  carga REAL NOT NULL CHECK (carga > 0),
+  FOREIGN KEY (fichaId) REFERENCES FichaTreinos(id) ON DELETE CASCADE,
+  FOREIGN KEY (exercicioId) REFERENCES Exercicios(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS RegistroTreinos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  alunoId INTEGER NOT NULL,
+  fichaId INTEGER NOT NULL,
+  exercicioId INTEGER NOT NULL,
+  dataTreino DATE NOT NULL,
+  cargaUtilizada REAL NOT NULL CHECK (cargaUtilizada > 0),
+  observacoes TEXT,
+  FOREIGN KEY (alunoId) REFERENCES Alunos(id) ON DELETE CASCADE,
+  FOREIGN KEY (fichaId) REFERENCES FichaTreinos(id) ON DELETE CASCADE,
+  FOREIGN KEY (exercicioId) REFERENCES Exercicios(id) ON DELETE CASCADE
+);

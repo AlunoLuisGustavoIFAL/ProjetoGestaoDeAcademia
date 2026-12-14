@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestao de Academia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>FORCA FIT - Gestao de Academia</h1>
+    <div class="usuario-info">
+      <span id="emailUsuario"></span>
+      <button class="btn btn-remover" onclick="sair()">Sair</button>
+    </div>
+  </header>
+
+  <nav class="menu">
+    <button class="ativo" onclick="abrirSecao('alunos', this)">Alunos</button>
+    <button onclick="abrirSecao('exercicios', this)">Exercicios</button>
+    <button onclick="abrirSecao('fichas', this)">Fichas de Treino</button>
+    <button onclick="abrirSecao('mensalidades', this)">Planos e Mensalidades</button>
+    <button onclick="abrirSecao('treinos', this)">Treinos e Evolucao</button>
+    <button onclick="abrirSecao('relatorios', this)">Relatorios</button>
+  </nav>
+
+  <main class="container">
+    <!-- ===== SECAO ALUNOS (Luis Gustavo) ===== -->
+    <section id="sec-alunos" class="secao">
+      <div class="card">
+        <div class="cabecalho-secao">
+          <h2>Cadastro de Alunos</h2>
+          <button class="btn btn-novo" onclick="novoAluno()">Novo</button>
+        </div>
+
+        <form id="formAluno" class="oculto" style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 16px;">
+          <input type="hidden" id="alunoId" />
+          <div class="grid-form">
+            <div class="campo">
+              <label>Nome completo</label>
+              <input type="text" id="alunoNome" required />
+            </div>
+            <div class="campo">
+              <label>E-mail</label>
+              <input type="email" id="alunoEmail" required />
+            </div>
+            <div class="campo">
+              <label>Telefone</label>
+              <input type="text" id="alunoTelefone" required />
+            </div>
+            <div class="campo">
+              <label>CPF</label>
+              <input type="text" id="alunoCpf" required />
+            </div>
+            <div class="campo">
+              <label>Plano</label>
+              <select id="alunoPlanoId" required></select>
+            </div>
+            <div class="campo">
+              <label>Objetivo</label>
+              <select id="alunoObjetivo" required>
+                <option value="Hipertrofia">Hipertrofia</option>
+                <option value="Emagrecimento">Emagrecimento</option>
+                <option value="Condicionamento">Condicionamento</option>
+                <option value="Forca">Forca</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Sexo</label>
+              <div class="radio-grupo">
+                <label><input type="radio" name="alunoSexo" value="M" checked /> Masculino</label>
+                <label><input type="radio" name="alunoSexo" value="F" /> Feminino</label>
+              </div>
+            </div>
+            <div class="campo">
+              <label>Situacao</label>
+              <div class="check-grupo">
+                <label><input type="checkbox" id="alunoAtivo" checked /> Matricula ativa</label>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-novo">Salvar</button>
+          <button type="button" class="btn btn-secundario" onclick="fecharForm('formAluno')">Cancelar</button>
+          <div id="msgAluno" class="erro"></div>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nome</th><th>E-mail</th><th>Plano</th><th>Objetivo</th><th>Ativo</th><th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaAlunos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SECAO EXERCICIOS (Nicollas Santana) ===== -->
+    <section id="sec-exercicios" class="secao oculto">
+      <div class="card">
+        <div class="cabecalho-secao">
+          <h2>Cadastro de Exercicios</h2>
+          <button class="btn btn-novo" onclick="novoExercicio()">Novo</button>
+        </div>
+
+        <form id="formExercicio" class="oculto" style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 16px;">
+          <input type="hidden" id="exercicioId" />
+          <div class="grid-form">
+            <div class="campo">
+              <label>Nome do exercicio</label>
+              <input type="text" id="exNome" required />
+            </div>
+            <div class="campo">
+              <label>Grupo muscular</label>
+              <select id="exGrupo" required>
+                <option value="Peito">Peito</option>
+                <option value="Costas">Costas</option>
+                <option value="Pernas">Pernas</option>
+                <option value="Ombros">Ombros</option>
+                <option value="Biceps">Biceps</option>
+                <option value="Triceps">Triceps</option>
+                <option value="Abdomen">Abdomen</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Equipamento</label>
+              <input type="text" id="exEquipamento" required />
+            </div>
+            <div class="campo">
+              <label>Dificuldade</label>
+              <div class="radio-grupo">
+                <label><input type="radio" name="exDificuldade" value="Iniciante" checked /> Iniciante</label>
+                <label><input type="radio" name="exDificuldade" value="Intermediario" /> Intermediario</label>
+                <label><input type="radio" name="exDificuldade" value="Avancado" /> Avancado</label>
+              </div>
+            </div>
+            <div class="campo">
+              <label>Descricao</label>
+              <input type="text" id="exDescricao" required />
+            </div>
+            <div class="campo">
+              <label>Seguranca</label>
+              <div class="check-grupo">
+                <label><input type="checkbox" id="exAcompanhamento" /> Requer acompanhamento</label>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-novo">Salvar</button>
+          <button type="button" class="btn btn-secundario" onclick="fecharForm('formExercicio')">Cancelar</button>
+          <div id="msgExercicio" class="erro"></div>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Nome</th><th>Grupo</th><th>Equipamento</th><th>Dificuldade</th><th>Acompanhamento</th><th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaExercicios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== SECAO FICHAS DE TREINO (Keviny Vinicius) ===== -->
+    <section id="sec-fichas" class="secao oculto">
+      <div class="card">
+        <div class="cabecalho-secao">
+          <h2>Cadastro de Fichas de Treino</h2>
+          <button class="btn btn-novo" onclick="novaFicha()">Novo</button>
+        </div>
+
+        <form id="formFicha" class="oculto" style="margin-bottom: 20px; border-bottom: 1px solid #ddd; padding-bottom: 16px;">
+          <input type="hidden" id="fichaId" />
+          <div class="grid-form">
+            <div class="campo">
+              <label>Aluno</label>
+              <select id="fichaAlunoId" required></select>
+            </div>
+            <div class="campo">
+              <label>Letra da ficha</label>
+              <select id="fichaLetra" required>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+                <option value="E">E</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Objetivo da ficha</label>
+              <input type="text" id="fichaObjetivo" required />
+            </div>
+            <div class="campo">
+              <label>Data de inicio</label>
+              <input type="date" id="fichaInicio" required />
+            </div>
+            <div class="campo">
+              <label>Data de validade (ex: 60 dias)</label>
+              <input type="date" id="fichaValidade" required />
+            </div>
+            <div class="campo">
+              <label>Observacoes</label>
+              <input type="text" id="fichaObs" />
+            </div>
+            <div class="campo">
+              <label>Status</label>
+              <div class="check-grupo">
+                <label><input type="checkbox" id="fichaAtiva" checked /> Ficha ativa</label>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-novo">Salvar</button>
+          <button type="button" class="btn btn-secundario" onclick="fecharForm('formFicha')">Cancelar</button>
+          <div id="msgFicha" class="erro"></div>
+        </form>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Aluno</th><th>Letra</th><th>Objetivo</th><th>Validade</th><th>Exercicios (N:N)</th><th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaFichas"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Adicionar Exercicio na Ficha</h3>
+        <form id="formItemFicha" class="grid-form">
+          <div class="campo">
+            <label>Ficha</label>
+            <select id="itemFichaId" required></select>
+          </div>
+          <div class="campo">
+            <label>Exercicio</label>
+            <select id="itemExercicioId" required></select>
+          </div>
+          <div class="campo">
+            <label>Series</label>
+            <input type="number" id="itemSeries" min="1" value="3" required />
+          </div>
+          <div class="campo">
+            <label>Repeticoes</label>
+            <input type="number" id="itemRepeticoes" min="1" value="12" required />
+          </div>
+          <div class="campo">
+            <label>Carga (kg)</label>
+            <input type="number" id="itemCarga" step="0.5" min="0.5" value="20" required />
+          </div>
+          <div class="campo" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-novo">Adicionar na Ficha</button>
+          </div>
+        </form>
+        <div id="msgItemFicha" class="erro"></div>
+      </div>
+    </section>
+
+    <!-- ===== PLANOS E MENSALIDADES ===== -->
+    <section id="sec-mensalidades" class="secao oculto">
+      <div class="card">
+        <h2>Gerar Mensalidade</h2>
+        <form id="formMensalidade" class="grid-form">
+          <div class="campo">
+            <label>Aluno</label>
+            <select id="mensAlunoId" required></select>
+          </div>
+          <div class="campo">
+            <label>Valor (R$)</label>
+            <input type="number" id="mensValor" step="0.01" min="1" required />
+          </div>
+          <div class="campo">
+            <label>Data de vencimento</label>
+            <input type="date" id="mensVencimento" required />
+          </div>
+          <div class="campo" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-novo">Gerar</button>
+          </div>
+        </form>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Aluno</th><th>Valor</th><th>Vencimento</th><th>Pagamento</th><th>Status</th><th>Acao</th></tr>
+          </thead>
+          <tbody id="tabelaMensalidades"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== TREINOS E EVOLUCAO ===== -->
+    <section id="sec-treinos" class="secao oculto">
+      <div class="card">
+        <h2>Registrar Treino Realizado</h2>
+        <form id="formTreino" class="grid-form">
+          <div class="campo">
+            <label>Aluno</label>
+            <select id="treinoAlunoId" required></select>
+          </div>
+          <div class="campo">
+            <label>Ficha</label>
+            <select id="treinoFichaId" required></select>
+          </div>
+          <div class="campo">
+            <label>Exercicio</label>
+            <select id="treinoExercicioId" required></select>
+          </div>
+          <div class="campo">
+            <label>Carga utilizada (kg)</label>
+            <input type="number" id="treinoCarga" step="0.5" min="0.5" required />
+          </div>
+          <div class="campo">
+            <label>Data do treino</label>
+            <input type="date" id="treinoData" required />
+          </div>
+          <div class="campo" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-novo">Registrar Treino</button>
+          </div>
+        </form>
+        <div id="msgTreino" class="erro"></div>
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Aluno</th><th>Ficha</th><th>Exercicio</th><th>Carga (kg)</th></tr>
+          </thead>
+          <tbody id="tabelaTreinos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== RELATORIOS ===== -->
+    <section id="sec-relatorios" class="secao oculto">
+      <div class="card">
+        <h2>1. Alunos com Mensalidade Atrasada</h2>
+        <table>
+          <thead><tr><th>Aluno</th><th>Plano</th><th>Vencimento</th><th>Valor</th></tr></thead>
+          <tbody id="relAtrasados"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>2. Frequencia dos Alunos no Mes (GROUP BY)</h2>
+        <table>
+          <thead><tr><th>Aluno</th><th>E-mail</th><th>Treinos no Mes</th></tr></thead>
+          <tbody id="relFrequencia"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>3. Exercicios Mais Utilizados nas Fichas (GROUP BY)</h2>
+        <table>
+          <thead><tr><th>Exercicio</th><th>Grupo Muscular</th><th>Vezes nas Fichas</th></tr></thead>
+          <tbody id="relExercicios"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
